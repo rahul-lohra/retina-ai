@@ -31,10 +31,32 @@
   // Notes remain plain text until the few supported Markdown constructs are rendered.
   const esc = s => String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;').replaceAll("'",'&#39;');
   const inline = s => esc(s).replace(/`([^`\n]+)`/g,'<code>$1</code>').replace(/\*\*([^*\n]+)\*\*/g,'<b>$1</b>');
+  function codeBlock(header,code) {
+    const [language,kind]=header.trim().split(/\s+/);
+    const languages={python:'Python',swift:'Swift',json:'JSON',text:'Text'};
+    const kinds={source:'From source',pseudocode:'Pseudocode',example:'Example',replay:'Recorded reply',output:'Parser output',tree:'Project tree'};
+    const label=[languages[language]||language||'Code',kinds[kind]].filter(Boolean).join(' · ');
+    return `<figure class="lessonCode dark"><figcaption>${esc(label)}
+      <button data-copy-code type="button">${icon('copy')} Copy</button></figcaption>
+      <pre tabindex="0" aria-label="${esc(label)}"><code>${esc(code)}</code></pre></figure>`;
+  }
+  function paragraph(block) {
+    const diagram=block.match(/^!\[([^\]\n]+)\]\(\.\.\/diagrams\/([a-z0-9-]+\.svg)\)$/);
+    if(diagram) {
+      const url='diagrams/'+diagram[2];
+      return `<a class="lessonDiagram" href="${url}" target="_blank" rel="noopener">
+        <img src="${url}" alt="${esc(diagram[1])}"><span>Full size ${icon('out')}</span></a>`;
+    }
+    if(block.startsWith('- '))return '<ul>'+block.split(/\n- /).map(s=>'<li>'+inline(s.replace(/^- /,''))+'</li>').join('')+'</ul>';
+    return '<p>'+inline(block)+'</p>';
+  }
   function prose(text) {
-    return text.trim().split(/\n\s*\n/).filter(Boolean).map(block=>block.startsWith('- ')
-      ? '<ul>'+block.split(/\n- /).map(s=>'<li>'+inline(s.replace(/^- /,''))+'</li>').join('')+'</ul>'
-      : '<p>'+inline(block)+'</p>').join('');
+    // Preserve blank lines, indentation and literal Markdown inside fenced code.
+    return text.split(/^```([^\n]*)\n([\s\S]*?)\n```[ \t]*$/gm).map((chunk,i,parts)=>{
+      if(i%3===1)return codeBlock(chunk,parts[i+1]);
+      if(i%3===2)return '';
+      return chunk.trim().split(/\n\s*\n/).filter(Boolean).map(paragraph).join('');
+    }).join('');
   }
   function parseNote([key,md]) {
     const [head,...parts]=md.split(/^## +/m);
@@ -47,6 +69,7 @@
   const chapters=Object.fromEntries(Object.entries(notes).map(parseNote));
   const pages={
     overview:['Overview','grid','01-architecture'],
+    architecture:['Architecture in code','book','06-architecture-in-code'],
     routing:['Request routing','route','02-routing'],
     loop:['Agent loop','loop','03-loop'],
     replay:['Firefox replay','play','04-firefox'],
@@ -67,7 +90,7 @@
       <div class="prose reveal">${prose(body)}${links[i]?path(links[i]):''}</div>
     </details>`).join('')}</div>`;
   }
-  $('#sections').innerHTML=pageIds.map((id,i)=>`${i===0?'<div class="group">Explore</div>':i===4?'<div class="group">Reference</div>':''}
+  $('#sections').innerHTML=pageIds.map((id,i)=>`${i===0?'<div class="group">Explore</div>':id==='commands'?'<div class="group">Reference</div>':''}
     <a class="navi" href="#${id}" data-page="${id}">${icon(pages[id][1])}${pages[id][0]}</a>`).join('');
 
   const components={
@@ -89,7 +112,7 @@
         </div>
         <div class="component-copy" id="unit-copy" aria-live="polite"></div>
       </section>
-      ${heading(ch.parts[0].name,next('replay','View Firefox replay'))}
+      ${heading(ch.parts[0].name,next('architecture','Walk through the code'))}
       <div class="prose">${prose(ch.parts[0].body)}</div>
       ${rows(ch.parts.slice(1),['capture','provider','safety','ack','executor'])}`;
   }
@@ -97,6 +120,40 @@
     const [,,title,copy,src]=components[id];
     document.querySelectorAll('[data-unit]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.unit===id));
     $('#unit-copy').innerHTML=`<span class="badge ${id}">${icon(id)}</span><div><h3>${title}</h3><p>${copy}</p></div>${path(src)}`;
+  }
+
+  // One Markdown chapter drives both the walkthrough and the continuous reading view.
+  const stepSources=[
+    ['app','provider','loop'], ['client','capture','input'], ['routing','instant'],
+    ['tunnel','prompt','payload','provider'], ['parse'], ['safety','dispatch'], ['executor','ack'],
+    ['loop','overlap','decider','done','retry','limits'], ['app','routing','executor'], ['observe','parse','loop']
+  ];
+  function architecture(ch,param) {
+    const steps=ch.parts;
+    const index=Number(param)-1;
+    const i=Number.isInteger(index)&&steps[index]?index:0;
+    const step=steps[i];
+    const last=i===steps.length-1;
+    const forward=last?'replay':'architecture/'+(i+2);
+    return `${intro(ch.title,ch.lead)}
+      <nav class="lessonNav" aria-label="Architecture steps">
+        <div class="pair">
+          <label class="stepPicker">Step ${i+1} of ${steps.length} ${icon('down')}
+            <select aria-label="Jump to architecture step" id="lesson-step">
+              ${steps.map((s,n)=>`<option value="${n+1}" ${n===i?'selected':''}>${num(n+1)} · ${esc(s.name)}</option>`).join('')}
+            </select>
+          </label>
+          ${i?`<a class="btn" href="#architecture/${i}" aria-label="Previous step">${icon('left')}</a>`:''}
+          <a class="btn primary" href="#${forward}">${last?'Firefox replay':'Next step'} ${icon('right')}</a>
+        </div>
+        <div class="stepTrack">${steps.map((s,n)=>`<a href="#architecture/${n+1}" aria-label="${num(n+1)} · ${esc(s.name)}" title="${esc(s.name)}" ${n===i?'aria-current="step"':''}></a>`).join('')}</div>
+      </nav>
+      <article class="prose lessonBody"><h2>${esc(step.name)}</h2>${prose(step.body)}</article>
+      <aside class="stepSources" aria-label="Related code"><h3>In the source</h3>
+        ${(stepSources[i]||[]).map(k=>`<a class="btn" href="#sources/${k}">${icon('code')} ${esc(sources[k].label)}</a>`).join('')}
+      </aside>
+      <div class="pair lessonEnd">${next('notebook/'+pages.architecture[2],'Read all steps')}
+        ${next(forward,last?'View Firefox replay':'Next · '+steps[i+1].name)}</div>`;
   }
 
   // These are explanations of observed routes and loop branches, never live instructions.
@@ -232,6 +289,7 @@
     return `${intro(ch.title,ch.lead)}
       <div class="pair caps"><a class="btn" href="notes/${encodeURIComponent(key)}.md" target="_blank" rel="noopener">${icon('file')} Markdown ${icon('out')}</a>
       ${key==='05-request-policy'?'<span class="status mac">Proposed · Not installed</span>':next('notebook','All notes')}</div>
+      ${key===pages.architecture[2]?next('architecture','Explore step by step'):''}
       <article class="prose">${ch.parts.map(p=>`<h2>${esc(p.name)}</h2>${prose(p.body)}`).join('')}</article>`;
   }
   function addLesson() {
@@ -288,6 +346,7 @@
     const [label,,key]=pages[current];
     const chapter=chapters[key];
     const view={
+      architecture:()=>architecture(chapter,param),
       overview:()=>overview(chapter), routing:()=>options(current,chapter,0), loop:()=>options(current,chapter,0),
       replay:()=>replay(chapter,0), commands:()=>commandPage(param), sources:()=>sourcePage(param),
       policy:()=>article(key), notebook:()=>param==='add'?addLesson():Object.hasOwn(chapters,param)?article(param):notebook()
@@ -326,6 +385,7 @@
   });
   main.addEventListener('change',event=>{
     if(event.target.matches('.chooser'))location.hash='sources/'+event.target.value;
+    if(event.target.id==='lesson-step')location.hash='architecture/'+event.target.value;
   });
   main.addEventListener('click',async event=>{
     const btn=event.target.closest('button');
@@ -347,6 +407,12 @@
       main.querySelectorAll('[data-group]').forEach(b=>b.setAttribute('aria-pressed',b===btn));
     }
     if(btn.id==='save-note')await saveNote();
+    if(btn.hasAttribute('data-copy-code')){
+      const code=btn.closest('figure').querySelector('code');
+      try {await navigator.clipboard.writeText(code.textContent);btn.textContent='Copied';}
+      catch {window.getSelection().selectAllChildren(code);btn.textContent='Selected';}
+      setTimeout(()=>{btn.innerHTML=icon('copy')+' Copy';},1600);
+    }
     if(d.copy){
       try {await navigator.clipboard.writeText(d.copy);$('#copy-status').textContent='Location copied.';}
       catch {$('#copy-status').textContent='Copy this location manually — '+d.copy;}
@@ -354,7 +420,8 @@
   });
 
   const searchItems=[
-    ...pageIds.map(id=>[pages[id][0],'Chapter',id,pages[id][1],notes[pages[id][2]]||'']),
+    ...pageIds.map(id=>[pages[id][0],'Chapter',id,pages[id][1],id==='architecture'?'':notes[pages[id][2]]||'']),
+    ...chapters[pages.architecture[2]].parts.map(({name,body},i)=>[name,'Step '+(i+1),'architecture/'+(i+1),'book',body]),
     ...Object.entries(chapters).map(([k,v])=>[v.title,'Note','notebook/'+encodeURIComponent(k),'file',notes[k]]),
     ...commands.map(([group,text,effect])=>[text,'Command','commands/'+group,'command',effect]),
     ...srcKeys.map(k=>[sources[k].label,'Code','sources/'+k,'code',sources[k].path+' '+sources[k].code.join(' ')]),
@@ -367,7 +434,7 @@
       const target=(title+' '+text).toLowerCase();
       return {title,type,url,symbol,match:words.every(w=>target.includes(w)),rank:title.toLowerCase().includes(q)?0:1};
     }).filter(r=>r.match).sort((a,b)=>a.rank-b.rank);
-    $('#results').innerHTML=matches.slice(0,q?30:8).map(r=>`<a class="result" href="#${r.url}">${icon(r.symbol)}<strong>${esc(r.title)}</strong><small>${r.type}</small></a>`).join('')||'<p class="empty">No matches. Try “shortcut”, “done” or “loop.py”.</p>';
+    $('#results').innerHTML=matches.slice(0,q?30:pageIds.length).map(r=>`<a class="result" href="#${r.url}">${icon(r.symbol)}<strong>${esc(r.title)}</strong><small>${r.type}</small></a>`).join('')||'<p class="empty">No matches. Try “shortcut”, “done” or “loop.py”.</p>';
   }
   function openSearch(){menu(false);query.value='';search();finder.showModal();query.focus();}
   $('#search').onclick=openSearch;

@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="298" viewBox="0 0 760 298" role="img" aria-labelledby="title desc">
+  <title id="title">One planning turn and the path back to Qwen</title>
+  <desc id="desc">Python collects evidence and asks for a plan. It parses and checks each action, then the Mac acts and reports results. Python can end the task, pause, or start another turn with new evidence.</desc>
+  <defs>
+    <marker id="tip" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0 7 3.5 0 7 2 3.5Z" fill="#576478"/></marker>
+    <marker id="back" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0 7 3.5 0 7 2 3.5Z" fill="#225ebd"/></marker>
+  </defs>
+  <rect width="760" height="298" fill="#fafbfe"/>
+  <g fill="none" stroke="#576478" stroke-width="1.8" marker-end="url(#tip)">
+    <path d="M168 73H204"/><path d="M358 73H394"/><path d="M548 73H584"/>
+    <path d="M474 120V163" stroke-dasharray="4 3"/>
+    <path d="M664 120V215H553"/><path d="M400 215H322"/>
+  </g>
+  <path d="M474 262V280H94V125" fill="none" stroke="#225ebd" stroke-width="2" marker-end="url(#back)"/>
+  <g fill="#eff4ff" stroke="#a4bee6">
+    <rect x="20" y="26" width="148" height="94" rx="12"/>
+    <rect x="400" y="26" width="148" height="94" rx="12"/>
+    <rect x="400" y="168" width="148" height="94" rx="12"/>
+  </g>
+  <rect x="210" y="26" width="148" height="94" rx="12" fill="#f2eeff" stroke="#bfade8"/>
+  <rect x="590" y="26" width="148" height="94" rx="12" fill="#ffefe7" stroke="#f2b395"/>
+  <rect x="148" y="181" width="169" height="68" rx="12" fill="#e6f7ef" stroke="#94c9b5"/>
+  <g font-family="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" text-anchor="middle" font-size="15.5" fill="#354255">
+    <g font-size="18" font-weight="700" fill="#225ebd">
+      <text x="94" y="56">Observe</text>
+      <text x="284" y="56" fill="#6847ad">Ask Qwen</text>
+      <text x="474" y="56">Check</text>
+      <text x="664" y="56" fill="#b0431e">Act on Mac</text>
+      <text x="474" y="198">Review</text>
+      <text x="232" y="209" fill="#087254">Stop or pause</text>
+    </g>
+    <text x="94" y="83">Frame and</text><text x="94" y="104">history</text>
+    <text x="284" y="83">Stream a</text><text x="284" y="104">plan</text>
+    <text x="474" y="83">Parse and</text><text x="474" y="104">check actions</text>
+    <text x="664" y="83">Run approved</text><text x="664" y="104">actions</text>
+    <text x="421" y="148">done line</text>
+    <text x="697" y="182">Result</text>
+    <text x="474" y="225">Goal met or</text><text x="474" y="246">stop required?</text>
+    <text x="361" y="202">Yes</text>
+    <text x="232" y="232">Record outcome</text>
+    <text x="270" y="273" fill="#225ebd" font-weight="600">No · Observe again</text>
+  </g>
+</svg>

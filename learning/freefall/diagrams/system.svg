@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="252" viewBox="0 0 760 252" role="img" aria-labelledby="title desc">
+  <title id="title">Freefall on your Mac and Qwen on JarvisLabs</title>
+  <desc id="desc">Swift sends tasks, frames and action results to local Python. Python sends actions back. Python sends selected context to Qwen over SSH and receives command lines.</desc>
+  <defs>
+    <marker id="tip" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0 7 3.5 0 7 2 3.5Z" fill="#576478"/></marker>
+  </defs>
+  <rect width="760" height="252" fill="#fafbfe"/>
+  <rect x="14" y="14" width="432" height="224" rx="15" fill="#eff4fc" stroke="#d6e2f5"/>
+  <rect x="562" y="14" width="184" height="224" rx="15" fill="#f2eeff" stroke="#e2d9fb"/>
+  <g text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif">
+    <g font-size="14" font-weight="700" letter-spacing="1.3">
+      <text x="230" y="43" fill="#305ea5">YOUR MAC</text>
+      <text x="654" y="43" fill="#6847ad">JARVISLABS GPU</text>
+    </g>
+    <g fill="#fff">
+      <rect x="28" y="64" width="132" height="114" rx="12" stroke="#efa684"/>
+      <rect x="300" y="64" width="132" height="114" rx="12" stroke="#8fabdf"/>
+      <rect x="576" y="64" width="156" height="114" rx="12" stroke="#b8a1ee"/>
+    </g>
+    <g font-weight="700" font-size="20">
+      <text x="94" y="99" fill="#b0431e">Swift</text>
+      <text x="366" y="99" fill="#225ebd">Python</text>
+      <text x="654" y="99" fill="#6847ad">Qwen3-VL</text>
+    </g>
+    <g fill="#354255" font-size="15">
+      <text x="94" y="128">Sees and</text><text x="94" y="149">acts on Mac</text>
+      <text x="366" y="128">Runs the</text><text x="366" y="149">task loop</text>
+      <text x="654" y="128">Proposes</text><text x="654" y="149">commands</text>
+      <text x="230" y="76">Task, frames</text><text x="230" y="94">and results</text>
+      <text x="230" y="164">Actions</text>
+      <text x="504" y="76">Goal and</text><text x="504" y="94">context</text>
+      <text x="504" y="164">Command lines</text>
+      <text x="230" y="214" font-weight="600">Local WebSocket · 8765</text>
+      <text x="504" y="202" font-weight="600">SSH tunnel</text>
+      <text x="504" y="222">18000 → 8000</text>
+      <text x="654" y="214" font-weight="600">vLLM server</text>
+    </g>
+  </g>
+  <g stroke="#576478" stroke-width="1.8" marker-end="url(#tip)">
+    <path d="M167 105H293"/><path d="M293 141H167"/>
+    <path d="M439 105H569"/><path d="M569 141H439"/>
+  </g>
+</svg>

@@ -1,6 +1,7 @@
 """Refresh local excerpts and shared Markdown in the offline Freefall reader."""
 
 import json
+import re
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
@@ -10,12 +11,16 @@ MAC = "app/Sources/FreefallClient/"
 
 # A stable source landmark and an excerpt length keep references useful as the code moves.
 SOURCES = [
+    ("app", "Configure the local service", "app/Sources/FreefallApp/AppState.swift", "var brainArguments: [String] {", 8),
+    ("tunnel", "Find the model and tunnel", "app/Sources/FreefallCore/JarvisLabs.swift", "public static let defaultModel =", 2),
     ("client", "Submit text", MAC + "ClientSession.swift", "public func sendText(", 4),
     ("capture", "Send a screen frame", MAC + "ClientSession.swift", "func sendFrame(", 15),
+    ("input", "Receive the typed task", PY + "server/session.py", 'case "input.text.append":', 22),
     ("routing", "Choose the task route", PY + "server/session.py", "# Instant commands (", 14),
     ("instant", "Match an instant command", PY + "instant.py", "def match(", 17),
     ("observe", "Collect the current observation", PY + "brain/loop.py", "async def _turn(self, turn:", 11),
     ("prompt", "Build the planner context", PY + "brain/prompt.py", 'lines.append("Confirmed commands:', 23),
+    ("payload", "Attach the image and text", PY + "providers/openai_compatible.py", "def build_payload(", 18),
     ("provider", "Stream the remote reply", PY + "providers/openai_compatible.py", "async def stream(", 27),
     ("parse", "Parse a command line", PY + "commands.py", "def parse_line(", 16),
     ("safety", "Resolve a safety decision", PY + "safety/gate.py", "async def finalize(", 16),
@@ -34,9 +39,13 @@ SOURCES = [
 def snapshot():
     notes = {p.stem: p.read_text(encoding="utf-8").strip()
              for p in sorted((HERE / "notes").glob("*.md")) if not p.is_symlink()}
-    for name in ("01-architecture", "02-routing", "03-loop", "04-firefox", "05-request-policy"):
+    for name in ("01-architecture", "02-routing", "03-loop", "04-firefox", "05-request-policy", "06-architecture-in-code"):
         if not notes.get(name, "").startswith("# "):
             raise ValueError(f"Missing chapter heading in notes/{name}.md")
+    for name, text in notes.items():
+        for image in re.findall(r"^!\[.*?\]\(\.\./diagrams/([a-z0-9-]+\.svg)\)$", text, re.M):
+            if not (HERE / "diagrams" / image).is_file():
+                raise ValueError(f"Missing diagrams/{image} referenced in notes/{name}.md")
 
     sources = {}
     for key, label, path, landmark, count in SOURCES:

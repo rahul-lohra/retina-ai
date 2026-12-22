@@ -139,6 +139,34 @@ details .path{width:max-content;margin-top:14px}
 .duo>div{padding:23px 24px}
 .duo pre{background:none;padding:12px 0 0;white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.75;font-size:14px;color:#d2dcff}
 .dark{background:#202531;color:#f2f4fd}
+.lessonNav .btn{border-radius:8px}
+.stepPicker{display:inline-flex;align-items:center;gap:6px;position:relative;cursor:pointer;margin-right:auto;color:var(--hot);font-size:14px;font-weight:620}
+.stepPicker:focus-within{outline:3px solid var(--blue);outline-offset:4px;border-radius:4px}
+.stepPicker select{position:absolute;inset:0;width:100%;height:100%;font-size:16px;opacity:0}
+.stepTrack{display:flex;gap:5px;margin-top:3px}
+.stepTrack a{flex:1;display:grid;align-items:center;min-height:26px}
+.stepTrack a::before{content:"";height:5px;border-radius:4px;background:var(--flame)}
+.stepTrack [aria-current]~a::before{background:var(--line)}
+.stepTrack a:hover::before,.stepTrack a:focus-visible::before{background:var(--hot)}
+.prose.lessonBody h2{margin-top:12px;font-size:23px}
+.lessonCode{border-radius:12px;overflow:hidden;margin:18px 0}
+.lessonCode figcaption,.lessonCode button{display:flex;align-items:center;gap:7px}
+.lessonCode figcaption{justify-content:space-between;color:#cad6eb;padding:8px 16px;font-size:13px;font-weight:550;border-bottom:1px solid #363e50}
+.lessonCode button{padding:3px 6px;border-radius:4px}
+.lessonCode button:hover{background:#384054;color:#fff}
+.lessonCode button svg{width:15px}
+.lessonCode pre{overflow:auto;padding:17px 20px;font-size:13.5px;line-height:1.65}
+.lessonCode pre:focus-visible{outline-offset:-3px}
+.lessonCode code{padding:0;overflow-wrap:normal;font-size:inherit;background:none;color:inherit}
+.lessonDiagram{display:block;position:relative;border:1px solid var(--line);border-radius:12px;margin:18px 0;overflow:hidden}
+.lessonDiagram img{display:block;width:100%;height:auto}
+.lessonDiagram span{display:flex;gap:4px;align-items:center;position:absolute;right:8px;bottom:8px;font-size:12px;border:1px solid var(--line);border-radius:6px;background:var(--bg);padding:2px 6px;opacity:0}
+.lessonDiagram:is(:hover,:focus-visible) span{opacity:1}
+.stepSources{display:flex;flex-wrap:wrap;gap:8px;border-block:1px solid var(--line);padding:20px 0;margin:24px 0 18px}
+.stepSources h3{width:100%;font-size:14px;color:var(--soft);margin-bottom:3px}
+.stepSources .btn{border-radius:8px;white-space:normal}
+.stepSources svg{color:var(--sub)}
+.lessonEnd{justify-content:space-between;flex-wrap:wrap}
 .stepHead{padding:15px 24px}
 .counter{gap:16px;font-size:13px;color:var(--soft);font-variant-numeric:tabular-nums}
 .counter b{color:var(--ink)}
@@ -203,6 +231,11 @@ dialog::backdrop{background:#10192c55;backdrop-filter:blur(3px)}
  .reveal{font-size:14px}details .reveal{padding:0 6px 18px 34px}.lead+.panel{margin-top:0}
 }
 @media(max-width:575px){
+ .lessonNav .btn{padding-inline:9px}
+ .lessonEnd{align-items:flex-start;flex-direction:column-reverse}
+ .lessonDiagram{background:#fafbfe}
+ .lessonDiagram span{opacity:1;position:static;width:fit-content;margin:2px 6px 6px auto}
+ .lessonCode pre{font-size:13px;padding:14px}
  .map{grid-template-columns:1fr;gap:1px;margin-top:10px}
  .component{flex-direction:row;gap:14px;justify-content:center;min-height:82px}
  .component img{width:38%;max-width:122px}
