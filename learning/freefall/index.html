@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="An offline field guide to Freefall on macOS, its Python controller and Qwen on JarvisLabs.">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self' file:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>Freefall · Field guide</title>
+  <link rel="icon" href="mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="guide.css">
+  <script defer src="snapshot.js"></script>
+  <script defer src="guide.js"></script>
+</head>
+<body>
+  <a class="skip" href="#content">Skip to content</a>
+  <aside id="sidebar" aria-label="Field guide">
+    <div class="brand"><a href="#overview"><img src="mark.svg" alt="">Freefall</a><button id="dismiss" class="icon compact" aria-label="Close menu" data-icon="close"></button></div>
+    <nav id="sections" aria-label="Chapters"></nav>
+    <div class="foot"><span data-icon="book"></span><div><b>Local field guide</b><small>Offline · No GPU required</small></div></div>
+  </aside>
+  <button id="shade" aria-label="Close menu" hidden></button>
+  <div class="body">
+    <header class="bar">
+      <button class="icon compact" id="menu" aria-label="Open menu" aria-expanded="false" aria-controls="sidebar" data-icon="menu"></button>
+      <div class="trail"><span>Field guide</span><span data-icon="right"></span><strong id="crumb"></strong></div>
+      <button class="search" id="search" aria-label="Search guide" aria-keyshortcuts="Meta+K Control+K"><span data-icon="search"></span><span>Search guide</span><kbd>⌘ K</kbd></button>
+      <button class="icon" id="theme" aria-label="Toggle theme"></button>
+    </header>
+    <main id="content" tabindex="-1"></main>
+    <noscript>Open the Markdown files in the notes folder to read the guide without JavaScript.</noscript>
+  </div>
+  <dialog id="finder" aria-label="Search guide">
+    <div class="findbar"><span data-icon="search"></span>
+      <input id="query" type="search" placeholder="Search chapters, commands and code" autocomplete="off" aria-label="Search guide">
+      <button type="button" id="cancel" class="icon" data-icon="close" aria-label="Close search"></button>
+    </div>
+    <div id="results"></div>
+  </dialog>
+</body>
+</html>

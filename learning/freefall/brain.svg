@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 204 152" fill="none">
+  <defs>
+    <linearGradient id="top" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff"/><stop offset="1" stop-color="#b3d1ff"/></linearGradient>
+    <linearGradient id="side"><stop stop-color="#8ab8fe"/><stop offset=".48" stop-color="#568bf5"/><stop offset=".52" stop-color="#457be6"/><stop offset="1" stop-color="#285ec5"/></linearGradient>
+    <linearGradient id="facet" x1="0" y1="0" x2=".9" y2=".8"><stop stop-color="#76baff"/><stop offset="1" stop-color="#377bee"/></linearGradient>
+    <filter id="sh" x="-25%" y="-45%" width="150%" height="205%"><feGaussianBlur stdDeviation="5"/></filter>
+    <g id="layer" stroke-linejoin="round">
+      <path d="M23 42V55Q23 59 28 62L94 94Q102 98 110 94L176 62Q181 59 181 55V42Z" fill="url(#side)" stroke="#2556a8" stroke-width="1"/>
+      <path d="M27 37L94 5Q102 1 110 5L177 37Q186 42 177 47L110 80Q102 84 94 80L27 47Q18 42 27 37Z" fill="url(#top)" stroke="#5084d7" stroke-width="1"/>
+      <path d="M31 51L92 81" stroke="#d9edff" stroke-width="1.2"/>
+      <path d="M134 75L169 58" stroke="#86c8ff" stroke-width="2.5" stroke-linecap="round"/>
+      <path d="M35 58L40 60M45 63L50 65M55 68L60 70" stroke="#f1fcff" stroke-linecap="round" stroke-width="2.3"/>
+    </g>
+  </defs>
+  <path d="M21 104L103 144 184 104 102 68Z" fill="#0c4cba" opacity=".25" filter="url(#sh)"/>
+  <use href="#layer" y="46"/><use href="#layer" y="25"/><use href="#layer" y="4"/>
+  <path d="M34 43L98 12Q102 10 106 12L170 43Q175 46 170 49L106 80Q102 82 98 80L34 49Q29 46 34 43Z" fill="url(#facet)" stroke="#528deb"/>
+  <g transform="matrix(.89 .435 -.89 .435 102 15)">
+    <rect x="1" y="1" width="70" height="70" rx="7" stroke="#e5f2ff" stroke-opacity=".45" stroke-width="1.4"/>
+    <path d="M36 7C22 7 21 11 21 19V23H37V26H14C6 26 6 46 14 46H19V42C19 37 23 34 28 34H44C48 34 51 32 51 27V16C51 10 46 7 36 7Z" fill="#fff"/>
+    <path d="M36 7C22 7 21 11 21 19V23H37V26H14C6 26 6 46 14 46H19V42C19 37 23 34 28 34H44C48 34 51 32 51 27V16C51 10 46 7 36 7Z" transform="rotate(180 36 36)" fill="#c9eaff"/>
+    <circle cx="28" cy="15" r="2.6" fill="#4583ee"/><circle cx="44" cy="57" r="2.6" fill="#4583ee"/>
+  </g>
+</svg>
